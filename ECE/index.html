@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronics Engineering Hub | RA 9292 & Beyond</title>
+    
+    <!-- Tailwind CSS (Embedded) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts (Preloaded) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles for animations and specific background patterns */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800 bg-slate-50 selection:bg-primary-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-gray-200 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i data-lucide="cpu" class="text-primary-600 h-8 w-8"></i>
+                    <span class="font-bold text-xl tracking-tight text-gray-900">ECE<span class="text-primary-600">Hub</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Home</a>
+                    <a href="#about" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">What is ECE?</a>
+                    <a href="#ra9292" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">RA 9292</a>
+                    <a href="#fields" class="text-gray-600 hover:text-primary-600 font-medium transition-colors">Fields & Careers</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none p-2">
+                        <i data-lucide="menu" class="h-6 w-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">What is ECE?</a>
+                <a href="#ra9292" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">RA 9292</a>
+                <a href="#fields" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50">Fields</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-24 pb-12 md:pt-32 md:pb-24 lg:pt-40 lg:pb-32 overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white min-h-screen flex items-center bg-grid-pattern">
+        <!-- Background Gradient glow -->
+        <div class="absolute top-0 left-1/2 w-full -translate-x-1/2 h-full overflow-hidden pointer-events-none">
+            <div class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-primary-600/20 blur-[120px]"></div>
+            <div class="absolute top-[40%] -right-[10%] w-[40%] h-[60%] rounded-full bg-cyan-600/20 blur-[100px]"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-1/2 space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-300 text-sm font-medium">
+                    <span class="flex h-2 w-2 rounded-full bg-primary-400 animate-pulse"></span>
+                    Powering the Modern World
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    The Pulse of <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400">Modern Technology</span>
+                </h1>
+                <p class="text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0">
+                    Explore the dynamic world of Electronics Engineering. From microchips to global telecommunications, discover how ECE shapes our future, guided by RA 9292.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#about" class="px-8 py-3 rounded-lg bg-primary-600 hover:bg-primary-500 text-white font-medium transition-all duration-300 shadow-lg shadow-primary-500/30 hover:shadow-xl hover:-translate-y-1 flex justify-center items-center gap-2">
+                        Discover ECE <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#ra9292" class="px-8 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-medium transition-all duration-300 hover:-translate-y-1 flex justify-center items-center">
+                        Read RA 9292
+                    </a>
+                </div>
+            </div>
+            <div class="lg:w-1/2 relative w-full max-w-lg mx-auto">
+                <div class="glass-card rounded-2xl p-6 shadow-2xl relative">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-2xl blur opacity-20 animate-pulse"></div>
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800" alt="Circuit Board" class="rounded-xl relative z-10 w-full object-cover aspect-[4/3] grayscale-[20%] hover:grayscale-0 transition-all duration-500 hover:scale-[1.02]">
+                    
+                    <!-- Floating badges -->
+                    <div class="absolute -bottom-6 -left-6 bg-white text-slate-900 rounded-lg p-4 shadow-xl z-20 animate-bounce-slow" style="animation-duration: 3s;">
+                        <i data-lucide="zap" class="text-yellow-500 h-6 w-6 mb-2"></i>
+                        <p class="text-xs font-bold uppercase text-slate-500">Innovation</p>
+                        <p class="font-bold">Starts Here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is ECE Section -->
+    <section id="about" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-primary-600 font-semibold tracking-wide uppercase letter-spacing-1">The Profession</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    What is an Electronics Engineer?
+                </p>
+                <p class="mt-4 max-w-2xl text-lg text-gray-500 mx-auto">
+                    Bridging the gap between the physical world and the digital universe.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 space-y-6">
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        An <strong>Electronics Engineer (ECE)</strong> is a professional who applies the principles of science and mathematics to design, develop, test, and supervise the manufacturing of electronic equipment, systems, and components.
+                    </p>
+                    <p class="text-lg text-gray-700 leading-relaxed">
+                        Unlike Electrical Engineers who typically focus on high-voltage systems and power distribution, Electronics Engineers focus on <strong>low-voltage applications</strong> that use electrical signals for processing data, communication, and control.
+                    </p>
+                    <div class="bg-primary-50 rounded-xl p-6 border border-primary-100">
+                        <h3 class="font-semibold text-primary-900 flex items-center gap-2 mb-2">
+                            <i data-lucide="target" class="w-5 h-5 text-primary-600"></i> Core Focus Areas
+                        </h3>
+                        <ul class="space-y-2 text-primary-800">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-primary-500 shrink-0 mt-0.5"></i>
+                                <span>Designing complex circuits and microprocessors.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-primary-500 shrink-0 mt-0.5"></i>
+                                <span>Developing telecommunication systems (5G, satellite, fiber optics).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-primary-500 shrink-0 mt-0.5"></i>
+                                <span>Creating control systems for automation and robotics.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=400" alt="Data Processing" class="rounded-lg shadow-md w-full h-48 object-cover hover:scale-105 transition-transform duration-300">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&q=80&w=400" alt="Robotics" class="rounded-lg shadow-md w-full h-48 object-cover mt-8 hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RA 9292 Section -->
+    <section id="ra9292" class="py-24 bg-gradient-to-b from-slate-900 to-slate-800 text-white relative overflow-hidden">
+        <!-- Abstract shapes -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
+            <svg viewBox="0 0 100 100" class="absolute w-96 h-96 -top-10 -right-10 fill-current text-primary-500 animate-spin-slow" style="animation-duration: 40s;">
+                <path d="M45.5,13.2C54.1,8.3,64.8,11,70,19.3l2.8,4.5c1.6,2.6,4.6,3.8,7.4,2.9l5.1-1.6 c9.4-3,19.3,2.4,21.9,11.9l1.3,4.8c0.7,2.8,2.8,4.9,5.6,5.6l4.8,1.3c9.5,2.6,14.9,12.5,11.9,21.9l-1.6,5.1 c-0.9,2.8,0.3,5.8,2.9,7.4l4.5,2.8c8.3,5.2,11,15.9,6.1,24.5l-2.6,4.5c-1.5,2.6-1.5,5.9,0,8.5l2.6,4.5c4.9,8.6,2.2,19.3-6.1,24.5 l-4.5,2.8c-2.6,1.6-3.8,4.6-2.9,7.4l1.6,5.1c3,9.4-2.4,19.3-11.9,21.9l-4.8,1.3c-2.8,0.7-4.9,2.8-5.6,5.6l-1.3,4.8 c-2.6,9.5-12.5,14.9-21.9,11.9l-5.1-1.6c-2.8-0.9-5.8,0.3-7.4,2.9l-2.8,4.5c-5.2,8.3-15.9,11-24.5,6.1l-4.5-2.6 c-2.6-1.5-5.9-1.5-8.5,0l-4.5,2.6c-8.6,4.9-19.3,2.2-24.5-6.1l-2.8-4.5c-1.6-2.6-4.6-3.8-7.4-2.9l-5.1,1.6 c-9.4,3-19.3-2.4-21.9-11.9l-1.3-4.8c-0.7-2.8-2.8-4.9-5.6-5.6l-4.8-1.3c-9.5-2.6-14.9-12.5-11.9-21.9l1.6-5.1 c0.9-2.8-0.3-5.8-2.9-7.4l-4.5-2.8c-8.3-5.2-11-15.9-6.1-24.5l2.6-4.5c1.5-2.6,1.5-5.9,0-8.5l-2.6-4.5c-4.9-8.6-2.2-19.3,6.1-24.5 l4.5-2.8c2.6-1.6,3.8-4.6,2.9-7.4l-1.6-5.1c-3-9.4,2.4-19.3,11.9-21.9l4.8-1.3c2.8-0.7,4.9-2.8,5.6-5.6l1.3-4.8 c2.6-9.5,12.5-14.9,21.9-11.9l5.1,1.6c2.8,0.9,5.8-0.3,7.4-2.9l2.8-4.5C36.6,8.2,40.6,6.5,45.5,13.2z"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="px-4 py-1.5 rounded-full bg-primary-500/20 text-primary-300 font-semibold tracking-wider text-sm border border-primary-500/30 uppercase">Philippine Law</span>
+                <h2 class="mt-4 text-3xl leading-8 font-extrabold tracking-tight text-white sm:text-4xl">
+                    Republic Act No. 9292
+                </h2>
+                <p class="mt-4 max-w-2xl text-lg text-slate-300 mx-auto">
+                    The Electronics Engineering Law of 2004
+                </p>
+            </div>
+
+            <div class="bg-slate-800/90 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-slate-700/50 mb-12">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    <div class="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-slate-700 pb-8 lg:pb-0 lg:pr-8">
+                        <i data-lucide="scale" class="w-12 h-12 text-primary-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-4">What is RA 9292?</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            Approved on April 17, 2004, RA 9292 repealed the older RA 5734 (The Electronics and Communications Engineering Act of the Philippines). 
+                        </p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Its primary goal is to provide a more responsive and comprehensive regulation for the registration, licensing, and practice of Electronics Engineering in the Philippines, reflecting modern technological advancements.
+                        </p>
+                    </div>
+                    <div class="lg:w-2/3">
+                        <h4 class="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+                            <i data-lucide="layers" class="w-5 h-5"></i>Three Professional Categories
+                        </h4>
+                        <div class="grid gap-4">
+                            <!-- Category 1 -->
+                            <div class="bg-slate-700/50 rounded-xl p-5 border border-slate-600 hover:border-primary-500 hover:bg-slate-700/70 transition-all duration-300 hover:-translate-y-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="bg-primary-500 rounded p-2 text-white shadow-lg">
+                                        <i data-lucide="award" class="w-5 h-5"></i>
+                                    </div>
+                                    <h5 class="text-lg font-bold text-white">Professional Electronics Engineer (PECE)</h5>
+                                </div>
+                                <p class="text-slate-300 text-sm pl-12 leading-relaxed">
+                                    The highest level. Requires valid ECE registration, 7 years of active practice (with 2 years in supervisory capacity), and an oral interview. Only PECEs can sign and seal electronics plans, drawings, and specifications.
+                                </p>
+                            </div>
+                            <!-- Category 2 -->
+                            <div class="bg-slate-700/50 rounded-xl p-5 border border-slate-600 hover:border-primary-500 hover:bg-slate-700/70 transition-all duration-300 hover:-translate-y-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="bg-cyan-500 rounded p-2 text-white shadow-lg">
+                                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                                    </div>
+                                    <h5 class="text-lg font-bold text-white">Electronics Engineer (ECE)</h5>
+                                </div>
+                                <p class="text-slate-300 text-sm pl-12 leading-relaxed">
+                                    A registered professional who has passed the licensure exam. Can practice general electronics engineering, design, and implementation, but cannot sign/seal legal engineering documents meant for permits.
+                                </p>
+                            </div>
+                            <!-- Category 3 -->
+                            <div class="bg-slate-700/50 rounded-xl p-5 border border-slate-600 hover:border-primary-500 hover:bg-slate-700/70 transition-all duration-300 hover:-translate-y-1">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <div class="bg-teal-500 rounded p-2 text-white shadow-lg">
+                                        <i data-lucide="tool" class="w-5 h-5"></i>
+                                    </div>
+                                    <h5 class="text-lg font-bold text-white">Electronics Technician (ECT)</h5>
+                                </div>
+                                <p class="text-slate-300 text-sm pl-12 leading-relaxed">
+                                    Registered professional allowed to perform non-engineering design tasks such as installation, operation, maintenance, and repair of electronic equipment and systems under the supervision of a PECE or ECE.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 text-center">
+                <div class="bg-slate-800/80 backdrop-blur-sm p-6 rounded-xl border border-slate-700 hover:bg-slate-700/50 transition-all duration-300 hover:-translate-y-2">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-green-400 mx-auto mb-3"></i>
+                    <h5 class="font-semibold mb-2 text-lg">Code of Ethics</h5>
+                    <p class="text-sm text-slate-400">Enforces strict ethical standards and professional conduct for all practitioners.</p>
+                </div>
+                <div class="bg-slate-800/80 backdrop-blur-sm p-6 rounded-xl border border-slate-700 hover:bg-slate-700/50 transition-all duration-300 hover:-translate-y-2">
+                    <i data-lucide="book-open" class="w-8 h-8 text-blue-400 mx-auto mb-3"></i>
+                    <h5 class="font-semibold mb-2 text-lg">CPE / CPD</h5>
+                    <p class="text-sm text-slate-400">Mandates Continuing Professional Development to keep engineers updated with tech.</p>
+                </div>
+                <div class="bg-slate-800/80 backdrop-blur-sm p-6 rounded-xl border border-slate-700 hover:bg-slate-700/50 transition-all duration-300 hover:-translate-y-2">
+                    <i data-lucide="building-2" class="w-8 h-8 text-purple-400 mx-auto mb-3"></i>
+                    <h5 class="font-semibold mb-2 text-lg">Foreign Integration</h5>
+                    <p class="text-sm text-slate-400">Regulates foreign professionals practicing in the PH through reciprocity clauses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fields of ECE Section -->
+    <section id="fields" class="py-24 bg-gradient-to-b from-slate-50 to-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-base text-primary-600 font-semibold tracking-wide uppercase letter-spacing-1">Endless Possibilities</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Fields & Specializations
+                </p>
+                <p class="mt-4 max-w-2xl text-lg text-gray-500 mx-auto">
+                    The Electronics Engineering degree opens doors to a vast array of high-tech industries. Here are the core fields an ECE can specialize in.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card 1 -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100/50 group hover:-translate-y-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <i data-lucide="radio" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Telecommunications</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Designing and maintaining communication networks. This includes wireless communication (4G/5G/6G), fiber optics, satellite communications, and broadcasting systems (TV and Radio).
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100/50 group hover:-translate-y-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <i data-lucide="cpu" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-indigo-600 transition-colors">Microelectronics & Semiconductor</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        The "brain" behind devices. Involves the design, fabrication, and testing of microscopic integrated circuits (ICs), microprocessors, and memory chips used in everything from phones to cars.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100/50 group hover:-translate-y-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <i data-lucide="bot" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-orange-600 transition-colors">Control Systems & Automation</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Focuses on controlling the behavior of dynamic systems. Used extensively in manufacturing plants (PLCs), robotics, avionics, and autonomous vehicles.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100/50 group hover:-translate-y-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-teal-500 to-teal-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <i data-lucide="monitor-smartphone" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-teal-600 transition-colors">Computer Engineering / IT</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Many ECEs transition into IT, software development, network engineering (Cisco/Juniper routing), cybersecurity, and embedded systems programming (IoT).
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100/50 group hover:-translate-y-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-red-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <i data-lucide="activity" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-red-600 transition-colors">Biomedical Electronics</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Merging electronics with healthcare. Designing life-saving medical equipment such as MRI machines, pacemakers, ECG monitors, and robotic surgical tools.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-sm hover:shadow-2xl transition-all duration-500 border border-gray-100/50 group hover:-translate-y-3">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-green-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
+                        <i data-lucide="battery-charging" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-green-600 transition-colors">Power Electronics</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">
+                        Focuses on the conversion and control of electrical power. Critical in renewable energy systems (solar inverters), electric vehicle (EV) drivetrains, and power supply design.
+                    </p>
+                </div>
+
+            </div>
+            
+            <div class="mt-20 text-center">
+                <div class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-full shadow-xl mb-6">
+                    <i data-lucide="zap" class="w-5 h-5"></i>
+                    <p class="font-semibold">"The scope of Electronics Engineering is limited only by human imagination."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-r from-primary-600 to-primary-700 text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-6">
+                Ready to Power the Future?
+            </h2>
+            <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+                Join the thousands of ECE professionals shaping tomorrow's technology landscape.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#about" class="px-8 py-4 bg-white text-primary-600 font-bold rounded-xl shadow-2xl hover:shadow-3xl hover:-translate-y-1 transition-all duration-300 text-lg">
+                    Start Your Journey <i data-lucide="arrow-right" class="inline w-5 h-5 ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 pt-16 pb-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 mb-8">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="cpu" class="text-primary-500 h-8 w-8"></i>
+                    <span class="font-bold text-2xl tracking-tight text-white">ECE<span class="text-primary-500">Hub</span></span>
+                </div>
+                <div class="flex flex-wrap justify-center md:justify-end space-x-6 space-y-2 md:space-y-0">
+                    <a href="#home" class="text-slate-400 hover:text-white text-sm font-medium transition-colors">Home</a>
+                    <a href="#about" class="text-slate-400 hover:text-white text-sm font-medium transition-colors">About ECE</a>
+                    <a href="#ra9292" class="text-slate-400 hover:text-white text-sm font-medium transition-colors">RA 9292</a>
+                    <a href="#fields" class="text-slate-400 hover:text-white text-sm font-medium transition-colors">Fields</a>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-center md:text-left flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-500 text-sm">
+                    &copy; 2026 ECE Hub. Built for educational purposes.
+                </p>
+                <div class="flex items-center gap-2 text-slate-500 text-sm">
+                    <i data-lucide="shield" class="w-4 h-4"></i>
+                    <span>Strictly governed by RA 9292</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click (for anchor links)
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-lg', 'bg-white/95');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-white/95');
+                navbar.classList.add('shadow-sm', 'bg-white/90');
+            }
+        });
+
+        // Smooth scroll for anchor links with offset for fixed navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Add animation classes on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
+    <!-- Custom CSS for animations -->
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        
+        .animate-bounce-slow {
+            animation: bounce 3s infinite;
+        }
+        
+        .animate-spin-slow {
+            animation: spin 40s linear infinite;
+        }
+        
+        .letter-spacing-1 {
+            letter-spacing: 0.05em;
+        }
+    </style>
+</body>
+</html>
